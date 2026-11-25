@@ -31,9 +31,11 @@ required = [
     "README.md",
     "CHANGELOG.md",
     "references/standard.md",
+    "references/checklist.md",
     "references/migration-playbook.md",
     "references/eval-templates.md",
     "scripts/check-skill.py",
+    "scripts/transfer-check.py",
     "scripts/selftest.py",
     "evals/evals.json",
     "evals/trigger-evals.json",
@@ -65,14 +67,18 @@ check(
     [int(s) for s in sections] == list(range(1, len(sections) + 1)),
     f"найдено: {sections}",
 )
-items = [int(m) for m in re.findall(r"^(\d+)\. ", standard.split("## 15.")[-1].split("## 16.")[0], re.M)]
+checklist = (ROOT / "references/checklist.md").read_text(encoding="utf-8")
+items = [int(m) for m in re.findall(r"^(\d+)\. ", checklist, re.M)]
 check(
-    "чек-лист стандарта пронумерован подряд",
+    "чек-лист пронумерован подряд",
     items == list(range(1, len(items) + 1)) and len(items) > 20,
     f"пунктов: {len(items)}",
 )
-for ref in ("раздел 5", "раздел 15", "раздела 15", "раздела 9"):
-    pass
+sec15 = standard.split("## 15.")[1].split("## 16.")[0]
+check(
+    "в стандарте на месте раздела 15 — указатель на checklist.md, а не вторая копия",
+    "checklist.md" in sec15 and not re.search(r"^\d+\. ", sec15, re.M),
+)
 check(
     "SKILL.md ссылается на разделы стандарта, которые существуют",
     all(
@@ -150,6 +156,153 @@ with tempfile.TemporaryDirectory() as tmp:
     check("README с картой: без предупреждений о карте", "Состав" not in out, out)
     out = run(mkskill(tmp, "map-stale", readme="## Состав\n\n| `references/` | а |\n| `scripts/gone.py` | нет такого |\n"))
     check("карта с несуществующим путём: предупреждение", "несуществующий путь scripts/gone.py" in out, out)
+
+    # Секреты. Значения собираются из частей: строки, похожей на ключ, в самом пакете быть не должно —
+    # иначе валидатор найдёт её в собственном selftest.
+    def with_file(name, body, fname="references/a.md"):
+        d = mkskill(tmp, name, session=False)
+        (d / fname).parent.mkdir(parents=True, exist_ok=True)
+        (d / fname).write_text(body, encoding="utf-8")
+        r = subprocess.run([sys.executable, str(ROOT / "scripts/check-skill.py"), str(d)], capture_output=True, text=True)
+        return r.returncode, r.stdout
+
+    key = "gh" + "p_" + "a1B2c3D4e5F6g7H8i9J0k1L2m3N4o5P6q7R8"
+    code, out = with_file("secret-known", "Токен для примера: " + key)
+    check("секрет известного формата: ошибка и код возврата 1", code == 1 and "секрет в пакете: токен GitHub" in out, out)
+    check("секрет в выводе замаскирован, а не процитирован", key not in out and key[8:] not in out, out)
+    code, out = with_file("secret-fixture", "x", fname="evals/fixtures/config.md")
+    check("чистый пакет: строка «секреты: находок нет» печатается всегда", "секреты: находок нет" in out, out)
+    code, out = with_file("secret-in-evals", "Authorization: Bearer " + "9f8e7d6c5b4a" + "39281706f5e4d3c2b1a0", fname="evals/fixtures/call.md")
+    check("секрет в evals/fixtures тоже находится", "секрет в пакете" in out and "evals/fixtures/call.md" in out, out)
+    code, out = with_file("secret-placeholder", "Authorization: Bearer <token>\npassword: ${DB_PASSWORD}\napi_key = os.environ['KEY']\ntoken: строка")
+    check("заполнители и ссылки на окружение: находок нет", "секреты: находок нет" in out, out)
+    code, out = with_file("secret-assign", "Подключение: pass" + "word=" + "S3rv1ce" + "Acc0unt")
+    check("присваивание пароля: предупреждение, не ошибка", code == 0 and "возможный секрет" in out, out)
+    code, out = with_file("secret-file", "A=1", fname=".env")
+    check("файл .env в пакете: предупреждение", "файл-носитель секретов" in out, out)
+
+    # Блочный скаляр YAML в description: маркер «>-» не значение и не угловая скобка
+    d = mkskill(tmp, "yaml-folded", session=False)
+    (d / "SKILL.md").write_text("---\nname: yaml-folded\ndescription: >-\n  Тестовая фикстура в две строки.\n  Использовать для проверки.\nmetadata:\n  version: 0.1\n---\n\n# T\n", encoding="utf-8")
+    out = run(d)
+    check("description через «>-»: нет ложной ошибки про угловые скобки",
+          "угловые скобки" not in out and "нет обязательного поля description" not in out, out)
+
+    # Гигиена: личный путь, почта, CHANGELOG больше SKILL.md, даты в теле
+    d = mkskill(tmp, "hygiene", session=False)
+    (d / "references/a.md").write_text("Клонируй в C:" + "\\Users\\" + "IVANOV\\Temp\\repo\nПиши на petrov" + "@" + "bank-corp.ru\n", encoding="utf-8")
+    (d / "CHANGELOG.md").write_text("# Изменения\n" + "строка истории\n" * 60, encoding="utf-8")
+    sk_text = (d / "SKILL.md").read_text(encoding="utf-8")
+    (d / "SKILL.md").write_text(sk_text + "\nПроверено на генерации 2026-" + "10-23.\n", encoding="utf-8")
+    out = run(d)
+    check("личный путь: предупреждение", "личный путь в пакете" in out, out)
+    check("адрес почты: предупреждение", "адреса почты в пакете" in out, out)
+    check("CHANGELOG больше SKILL.md: предупреждение", "больше SKILL.md" in out, out)
+    check("дата в теле: заметка", "даты или «на текущий момент» в теле" in out, out)
+
+    # Портфель: одноимённые файлы, взаимные обращения, пометка о выводе из обращения, входящие ссылки
+    def run_many(*args):
+        r = subprocess.run([sys.executable, str(ROOT / "scripts/check-skill.py"), *map(str, args)], capture_output=True, text=True)
+        return r.returncode, r.stdout + r.stderr
+
+    port = pathlib.Path(tmp) / "portfolio"
+    a = mkskill(port, "doc-proc", session=False)
+    b = mkskill(port, "doc-table", session=False)
+    c = mkskill(port, "doc-table-md", session=False)
+    for d, other in ((a, "doc-table"), (b, "doc-proc")):
+        (d / "references/flow.md").write_text(f"Запусти /{other} в режиме B.\nПередай pageId в /{other}.\nВерни управление в /{other}.\n", encoding="utf-8")
+        (d / "scripts").mkdir()
+    (a / "scripts/selftest.py").write_text("print('проверка ХП')\n" * 5, encoding="utf-8")
+    (b / "scripts/selftest.py").write_text("import json\nprint('совсем другой файл')\n", encoding="utf-8")
+    shared = "".join(f"общая строка {i}\n" for i in range(20))
+    (b / "references/common.md").write_text(shared, encoding="utf-8")
+    (c / "references/common.md").write_text(shared + "добавленная строка\n", encoding="utf-8")
+    (b / "CHANGELOG.md").write_text("## v0.3\n\nСкилл doc-table-md выведен из обращения.\n", encoding="utf-8")
+    code, out = run_many(a, b, c)
+    check("одноимённые файлы с разным содержанием не считаются копиями",
+          "doc-proc / doc-table — scripts/selftest.py" not in out and "одноимённых файлов с разным содержанием" in out, out)
+    check("настоящая разошедшаяся копия по-прежнему находится", "копии разошлись: doc-table / doc-table-md — references/common.md" in out, out)
+    check("взаимные обращения: предупреждение", "doc-proc и doc-table обращаются друг к другу" in out, out)
+    check("пометка о выводе из обращения: кандидат на удаление",
+          "скилл doc-table-md выведен из обращения" in out and "а не на слияние" in out, out)
+    for d, v in ((b, "0.9.0"), (c, "0.6.0")):
+        s = (d / "SKILL.md").read_text(encoding="utf-8")
+        (d / "SKILL.md").write_text(s.replace("version: 0.1", f"version: '{v}'"), encoding="utf-8")
+    (b / "CHANGELOG.md").unlink()
+    code, out = run_many(b, c)
+    check("версия в кавычках читается: названа отстающая копия",
+          "doc-table-md отстаёт (v0.6.0 против v0.9.0)" in out, out)
+    (port / "AGENTS.md").write_text("Для таблиц вызывай /doc-table-md.\n", encoding="utf-8")
+    code, out = run_many("--inbound", "doc-table-md", "--", port)
+    check("входящие ссылки: файл найден, папка самого скилла пропущена, код 1",
+          code == 1 and "AGENTS.md" in out and "doc-table-md/" not in out, out)
+    code, out = run_many("--inbound", "no-such-skill", "--", port)
+    check("входящих ссылок нет: код 0", code == 0 and "файлов со ссылками 0" in out, out)
+    code, out = run_many("--inbound", "x")
+    check("--inbound без корня: код 2 и подсказка вызова", code == 2 and "вызов:" in out, out)
+
+    # Проверка переноса
+    def transfer(*args):
+        r = subprocess.run([sys.executable, str(ROOT / "scripts/transfer-check.py"), *map(str, args)], capture_output=True, text=True)
+        return r.returncode, r.stdout + r.stderr
+
+    tr = pathlib.Path(tmp) / "transfer"
+    old, new = mkskill(tr, "old-skill", session=False), mkskill(tr, "new-skill", session=False)
+    kept = "Проверь существование страницы через get_page по точному заголовку.\n"
+    moved = "Историю изменений собери по blame создающего коммита и задаче Jira.\n"
+    lost = "Исходный код процедур лежит в репозиториях проекта в Bitbucket.\n"
+    edited = "Параметры и результат бери строго из кода, ничего не выдумывай.\n"
+    (old / "references/a.md").write_text("1. " + kept + "2. " + moved + "3. " + lost + "4. " + edited, encoding="utf-8")
+    (new / "references/own").mkdir()
+    (new / "references/own/flow.md").write_text("- " + kept + edited.replace(", ничего", " и ничего"), encoding="utf-8")
+    (new / "references/other.md").write_text(moved, encoding="utf-8")
+    code, out = transfer("--old", old, "--new", new, "--own", "references/own")
+    check("перенос: потерянная строка названа, код 1", code == 1 and "НЕ НАЙДЕНО" in out and "Bitbucket" in out, out)
+    check("перенос: изменённая строка отделена от потерянной", "ИЗМЕНЕНО" in out and "ничего не выдумывай" in out, out)
+    check("перенос: строка, ушедшая в чужую ветку, названа", "ТОЛЬКО ВНЕ СВОЕЙ ВЕТКИ" in out and "blame" in out, out)
+    check("перенос: смена номера пункта потерей не считается", "get_page" not in out, out)
+    code, out = transfer("--old", old, "--new", new)
+    check("перенос: строка, которой нет в старых, названа в «ДОБАВЛЕНО»",
+          "ДОБАВЛЕНО" in out and "ничего не выдумывай" in out.split("ДОБАВЛЕНО")[1], out)
+    code_s, out_s = transfer("--old", new, "--new", new, "--strict")
+    check("перенос: --strict на скилле против себя — код 0, добавленного нет",
+          code_s == 0 and "нет ни в одном старом скилле: 0" in out_s, out_s)
+    code, out = transfer("--old", new, "--new", new)
+    check("перенос: скилл против себя — код 0", code == 0 and "найдено дословно" in out, out)
+    code, out = transfer("--old", tr / "missing", "--new", new)
+    check("перенос: нет папки — код 2 и причина", code == 2 and "папка не найдена" in out, out)
+
+    # Ссылки на шаги и указатели на раздел стандарта
+    d = mkskill(tmp, "step-refs", session=False)
+    s = (d / "SKILL.md").read_text(encoding="utf-8")
+    (d / "SKILL.md").write_text(s + "\n## Порядок работы\n\n1. Собери.\n2. Проверь, как в шаге 1.\n3. Отправь (см. шаг 7).\n", encoding="utf-8")
+    out = run(d)
+    check("ссылка на несуществующий шаг: предупреждение с номером", "ссылка на шаг 7" in out and "шаг 1," not in out, out)
+    check("у сообщения валидатора есть указатель на раздел стандарта", "(стандарт §8)" in out, out)
+    d = mkskill(tmp, "step-refs-ok", session=False)
+    s = (d / "SKILL.md").read_text(encoding="utf-8")
+    (d / "SKILL.md").write_text(s + "\n## Порядок работы\n\n- [ ] 1. Собери\n- [ ] 2б. Сверь\n\n**3а. Спроси.** После шага 2б и шагов 1–2.\n", encoding="utf-8")
+    out = run(d)
+    check("ссылки на существующие шаги (2б, 3а, диапазон 1–2): предупреждения нет", "ссылка на шаг" not in out, out)
+    check("литеры в номерах шагов (2б, 3а): предупреждение о сквозной нумерации",
+          "нумерация не сквозная" in out and "«2б»" in out and "«3а»" in out, out)
+
+    # Сквозная нумерация: вложенные номера и ноль ловятся, обычный список и код — нет
+    d = mkskill(tmp, "numbering", session=False)
+    s = (d / "SKILL.md").read_text(encoding="utf-8")
+    (d / "SKILL.md").write_text(s + "\n## Порядок работы\n\n0. Подготовь.\n1. Собери.\n2. Проверь.\n\n"
+                                "```\n2а. в коде не считается\n```\n", encoding="utf-8")
+    (d / "references").mkdir(exist_ok=True)
+    (d / "references" / "steps.md").write_text("# Шаги\n\n1. Первый.\n\n   **1.1. Вложенный.**\n", encoding="utf-8")
+    out = run(d)
+    check("ноль и вложенный номер в references: предупреждение с файлом и строкой",
+          "«0»" in out and "references/steps.md: 5 «1.1»" in out and "«2а»" not in out, out)
+    d = mkskill(tmp, "numbering-ok", session=False)
+    s = (d / "SKILL.md").read_text(encoding="utf-8")
+    (d / "SKILL.md").write_text(s + "\n## Порядок работы\n\n1. Собери.\n2. Проверь.\n3. Отправь.\n\n"
+                                "Версия 1.6 вышла позже.\n", encoding="utf-8")
+    out = run(d)
+    check("сквозная нумерация 1, 2, 3 и «1.6» в прозе: предупреждения нет", "нумерация не сквозная" not in out, out)
 
 print("=== собственный валидатор ===")
 res = subprocess.run(

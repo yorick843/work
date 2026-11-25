@@ -1,0 +1,102 @@
+[
+ {
+  "query": "проверь скилл на соответствие стандарту",
+  "should_trigger": true
+ },
+ {
+  "query": "SKILL.md разросся и съедает контекст, что с ним делать",
+  "should_trigger": true
+ },
+ {
+  "query": "скилл не срабатывает, когда должен — посмотри почему",
+  "should_trigger": true
+ },
+ {
+  "query": "у нас два почти одинаковых скилла, можно их слить?",
+  "should_trigger": true
+ },
+ {
+  "query": "проверь скилл на ключи и пароли перед тем как отдать команде",
+  "should_trigger": true
+ },
+ {
+  "query": "у нас 30 скиллов в репе, какие дублируют друг друга",
+  "should_trigger": true
+ },
+ {
+  "query": "напиши новый скилл для сбора требований",
+  "should_trigger": false
+ },
+ {
+  "query": "проверь регламент релизов на опечатки",
+  "should_trigger": false
+ },
+ {
+  "query": "отревьюй мой pull request",
+  "should_trigger": false
+ },
+ {
+  "query": "найди секреты в репозитории нашего сервиса перед релизом",
+  "should_trigger": false
+ },
+ {
+  "query": "сгенерируй api-ключ для тестового стенда",
+  "should_trigger": false
+ },
+ {
+  "query": "слей две ветки в git и разреши конфликты",
+  "should_trigger": false
+ },
+ {
+  "query": "отревьюй мой скилл перед публикацией в общий репозиторий",
+  "should_trigger": true
+ },
+ {
+  "query": "почему вместо brd-digest-backend срабатывает brd-digest-frontend",
+  "should_trigger": true
+ },
+ {
+  "query": "разнеси SKILL.md по references, он больше 6 тысяч токенов",
+  "should_trigger": true
+ },
+ {
+  "query": "есть ли в папке скилла токены или пароли, хочу отдать коллегам",
+  "should_trigger": true
+ },
+ {
+  "query": "приведи скилл к нашему стандарту написания скиллов",
+  "should_trigger": true
+ },
+ {
+  "query": "сделай ревизию всех наших скиллов: что устарело, что дублируется",
+  "should_trigger": true
+ },
+ {
+  "query": "напиши с нуля скилл для выжимки из BRD",
+  "should_trigger": false
+ },
+ {
+  "query": "проверь этот python-скрипт на утечку ключей API в репозитории сервиса",
+  "should_trigger": false
+ },
+ {
+  "query": "сделай ревью кода в пулл-реквесте",
+  "should_trigger": false
+ },
+ {
+  "query": "оптимизируй SQL-запрос, он медленный",
+  "should_trigger": false
+ },
+ {
+  "query": "составь чек-лист приёмки для фичи онбординга",
+  "should_trigger": false
+ },
+ {
+  "query": "сравни два BRD и найди противоречия в требованиях",
+  "should_trigger": false
+ },
+ {
+  "query": "переведи README на английский",
+  "should_trigger": false
+ }
+]
