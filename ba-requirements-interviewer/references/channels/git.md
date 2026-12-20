@@ -1,12 +1,12 @@
-# Конфигурация git
+# Git configuration
 
-## Конфигурация git
+## Git configuration («Конфигурация git»)
 
-> Заполняется владельцем скилла. Пока `{TBD}` — агент уточняет параметр у пользователя в момент сохранения.
+> Filled in by the skill owner. While `{TBD}` — the agent clarifies the parameter with the user at save time.
 
-- Репозиторий и ветка: запрашиваются при выборе канала «Git»; дефолт — `{TBD}`
-- Структура каталогов: `{TBD: напр., /{юрлицо}/{год}/{код_PPM}_{slug}/brd.md}`
-- Имя файла: `{TBD}`
-- Сообщение коммита: `{TBD: рекомендация — "BRD: {название} [{юрлицо}] [PPM: {код}] [КР: {подраздел}]"}`
+- Repository and branch: requested when the «Git» channel is chosen; default — `{TBD}`
+- Directory structure: `{TBD: напр., /{юрлицо}/{год}/{код_PPM}_{slug}/brd.md}`
+- File name: `{TBD}`
+- Commit message: `{TBD: рекомендация — "BRD: {название} [{юрлицо}] [PPM: {код}] [КР: {подраздел}]"}`
 - Push: `{TBD: авто / после подтверждения}`
 

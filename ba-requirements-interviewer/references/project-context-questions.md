@@ -1,67 +1,67 @@
-# Стартовые проектные вопросы
+# Starting project questions
 
-Это не БА-вопросы, но их ответы определяют атрибуцию проекта и попадают в шапку выходного документа.
+These are not BA questions, but their answers determine project attribution and go into the header of the output document.
 
-**Момент предъявления.** PQ-1 и PQ-2 — в блоке 1, после вопросов о карте участников (1.5–1.7; в мелкой фиче — 1.5), когда известно, чьи подразделения и какие команды задействованы. PQ-3 — в шаге 6, перед выдачей документа. Не открывать сессию административными вопросами и не спрашивать атрибуцию раньше, чем собрана карта: до неё стейкхолдер отвечает из своей принадлежности или по привычке, а не из принадлежности проекта. Ошибка здесь не видна в моменте и всплывает позже, когда шапка уже попала в черновик.
+**When to ask.** PQ-1 and PQ-2 — in block 1, after the participant-map questions (1.5–1.7; for a small feature — 1.5), once it is known whose units and which teams are involved. PQ-3 — in step 6, before the document is issued. Do not open the session with administrative questions and do not ask about attribution before the map is collected: before it, the stakeholder answers from their own affiliation or by habit, not from the project's affiliation. An error here is invisible in the moment and surfaces later, when the header is already in the draft.
 
-Если питч или pre-read уже называют юрлицо либо KPI — заново не спрашивай: предзаполни и предъяви на подтверждение вместе с картой участников.
+If the pitch or pre-read already names the legal entity or KPI — do not ask again: prefill and present for confirmation together with the participant map.
 
-Формат: каждый вопрос предъявляется как список опций + возможность свободного ввода («другое: …»). Если среда позволяет интерактивные опции (кнопки) — использовать их; если нет — показать пронумерованный список и попросить выбрать номер или ввести свой вариант.
+Format: each question is presented as a list of options + free input («другое: …»). If the environment allows interactive options (buttons) — use them; if not — show a numbered list and ask to pick a number or enter their own option.
 
 ---
 
-## PQ-1. Юридическое лицо
+## PQ-1. Legal entity
 
-**Вопрос:** В рамках какого юрлица выполняется проект?
+**Question:** В рамках какого юрлица выполняется проект?
 
-Опции:
+Options:
 1. Красное юрлицо
 2. Фиолетовое юрлицо
 3. Оба (Красное + Фиолетовое юрлицо)
 4. Другое: {свободный ввод}
 
-**Логика:** ответ определяет набор опций в PQ-2. При ответе «оба» — задать PQ-2 отдельно для каждого юрлица. Ответ фиксируется в шапке документа в поле «Юрлицо».
+**Logic:** the answer determines the option set in PQ-2. If the answer is «оба» — ask PQ-2 separately for each legal entity. The answer goes into the document header, field «Юрлицо».
 
-## PQ-2. Корпоративные KPI / регуляторика
+## PQ-2. Corporate KPI / regulation
 
-**Вопрос:** На выполнение каких корпоративных KPI или регуляторных требований направлен проект? (можно выбрать несколько)
+**Question:** На выполнение каких корпоративных KPI или регуляторных требований направлен проект? (можно выбрать несколько)
 
-Опции для **Красного юрлица**:
+Options for **Красного юрлица**:
 1. Чистая прибыль
 2. AUM
 3. Активные клиенты
 4. Регуляторное требование: {указать нормативный источник}
 5. Другое: {свободный ввод}
 
-Опции для **Фиолетового юрлица**:
+Options for **Фиолетового юрлица**:
 1. AUM
 2. Опер-доход core
 3. Опер-доход OTC
 4. Регуляторное требование: {указать нормативный источник}
 5. Другое: {свободный ввод}
 
-**Логика:** множественный выбор. Если выбрана регуляторика — уточнить источник и дедлайн, пометить `[требует валидации: комплаенс]`, если стейкхолдер не назвал точный акт. Ответ фиксируется в шапке в поле «Целевые KPI / регуляторика» и должен согласовываться с блоком 1 банка вопросов (цели и метрики) — при расхождении зафиксировать противоречие.
+**Logic:** multiple choice. If regulation is chosen — clarify the source and deadline, mark `[требует валидации: комплаенс]` if the stakeholder did not name the exact act. The answer goes into the header, field «Целевые KPI / регуляторика», and must be consistent with block 1 of the question bank (goals and metrics) — on mismatch, record the contradiction.
 
-## Проверка атрибуции по карте участников
+## Attribution check against the participant map («Проверка атрибуции по карте участников»)
 
-Перед фиксацией ответа сверь его с картой: заказчик, согласующие и команды исполнителей должны принадлежать названному юрлицу. Расхождение предъявляй сразу, одной строкой: «проект записан на {X}, но решение по налогу принимало {Y} — какое юрлицо ставим в шапку?»
+Before recording the answer, check it against the map: the sponsor, approvers and delivery teams must belong to the named legal entity. Present a mismatch immediately, in one line: «проект записан на {X}, но решение по налогу принимало {Y} — какое юрлицо ставим в шапку?»
 
-Смена юрлица после фиксации — не мелкая правка: пересмотри набор опций PQ-2, проверь уже собранные требования на трассировку к KPI прежнего юрлица, внеси строку в журнал версий.
+Changing the legal entity after it is recorded is not a minor edit: revise the PQ-2 option set, check already collected requirements for traceability to the previous entity's KPI, add a line to the version log.
 
-## PQ-3. Код бюджета PPM и подраздел КР
+## PQ-3. PPM budget code and КР subsection
 
-**Вопрос (двухчастный, задавать последовательно):**
+**Question (two-part, ask sequentially):**
 1. Какой код бюджета PPM у проекта?
    - {свободный ввод}
-   - «Кода ещё нет / не знаю» → зафиксировать open question с владельцем (обычно руководитель проекта / финконтролёр) и пометить документ как «атрибуция не завершена».
+   - «Кода ещё нет / не знаю» → record an open question with an owner (usually the project manager / financial controller) and mark the document «атрибуция не завершена».
 2. К какому подразделу КР (ключевой результат) относится проект?
    - {свободный ввод}
-   - «Не определён» → open question аналогично.
+   - «Не определён» → open question likewise.
 
-**Логика:** оба значения попадают в шапку документа (поля «Код бюджета PPM», «Подраздел КР») и в имя коммита при сохранении в git.
+**Logic:** both values go into the document header (fields «Код бюджета PPM», «Подраздел КР») and into the commit name when saving to git.
 
 ---
 
-## Правило перехода
+## Transition rule («Правило перехода»)
 
-Интервью начинается с блока 1; атрибуция закрывается внутри него, после вопросов о карте участников и **до первого промежуточного черновика** (правило 23). Черновик с пустым полем «Юрлицо» выдавать можно, с неверным — нет: пустое поле видно, неправильное нет. Достаточно либо ответа, либо зафиксированного open question. PQ-3 интервью не блокирует никогда: задаётся перед выдачей, «не знаю» = open question + пометка «атрибуция не завершена».
+The interview starts with block 1; attribution is closed within it, after the participant-map questions and **before the first interim draft** (rule 23). A draft with an empty «Юрлицо» field may be issued, with a wrong one — not: an empty field is visible, a wrong one is not. Either an answer or a recorded open question is enough. PQ-3 never blocks the interview: it is asked before issuing, «не знаю» = open question + mark «атрибуция не завершена».

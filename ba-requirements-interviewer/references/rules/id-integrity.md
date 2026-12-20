@@ -1,10 +1,10 @@
-# Правило 26. Реестр ID и целостность идентификаторов
+# Rule 26. ID registry and identifier integrity
 
-26. **Целостность ID.** Каждый выданный идентификатор требования присутствует в финальном документе ровно один раз, с явным статусом. Требование, сменившее статус, не исчезает из документа — оно показывается с новым статусом.
+26. **ID integrity.** Every issued requirement ID appears in the final document exactly once, with an explicit status. A requirement that changed status doesn't disappear from the document — it is shown with the new status.
 
-    **Зачем.** ID выдаются по ходу интервью, а документ собирается в конце. Между этими моментами требования переквалифицируются в AS-IS, переезжают в ограничения, уходят за периметр, отзываются стейкхолдером. Без реестра судьба такого ID восстанавливается по памяти агента — и чем длиннее сессия, тем чаще не восстанавливается. Дефект растёт там, где документ и так сложнее.
+    **Why.** IDs are issued during the interview, and the document is assembled at the end. In between, requirements are reclassified to AS-IS, move to constraints, go out of scope, are withdrawn by the stakeholder. Without a registry the fate of such an ID is restored from the agent's memory — and the longer the session, the more often it isn't. The defect grows where the document is already more complex.
 
-    **Реестр.** Веди с первого выданного ID в разделе «Состояние сессии» транскрипта, обновляй на каждом чекпоинте, включай в черновик (правило 23):
+    **Registry.** Keep it from the first issued ID in the transcript's «Состояние сессии» section, update at every checkpoint, include in the draft (rule 23):
 
     | ID | Блок | Статус | Где в финальном документе |
     |---|---|---|---|
@@ -13,16 +13,16 @@
     | BR-33 | 7 | перенесён в ограничение | C-05 |
     | BR-18…BR-24 | 3–4 | переквалифицированы в AS-IS | секция 6.0 |
 
-    **Допустимые статусы:** `действует` · `переквалифицировано в AS-IS` · `перенесено в ограничение C-xx` · `перенесено в NFR-xx` · `вне периметра` · `отозвано стейкхолдером`.
+    **Allowed statuses:** `действует` · `переквалифицировано в AS-IS` · `перенесено в ограничение C-xx` · `перенесено в NFR-xx` · `вне периметра` · `отозвано стейкхолдером`.
 
-    **Нумерация.** Формат — префикс и номер из двух цифр: `BR-01`, `NFR-01`, `AC-01`, `C-01`, `R-01`, `OQ-01`, `M-01`; после 99 — три цифры. Реплики транскрипта нумеруются без дефиса (`R1`, `R23`) — дефис отличает риск `R-23` от реплики. Освободившиеся номера не переиспользуются. Дыра в нумерации безопаснее, чем два разных требования под одним ID в разных версиях документа: документ живёт дольше сессии и читается теми, кто на интервью не был.
+    **Numbering.** Format — prefix and two-digit number: `G-01`, `BR-01`, `NFR-01`, `AC-01`, `C-01`, `R-01`, `OQ-01`, `M-01`; after 99 — three digits. Transcript turns are numbered without a hyphen (`R1`, `R23`) — the hyphen distinguishes risk `R-23` from a turn. Freed numbers are not reused. A gap in numbering is safer than two different requirements under one ID in different document versions: the document outlives the session and is read by people who weren't at the interview.
 
-    **Требование или ограничение.** Внешнее условие, которое продукт не меняет и не реализует, — закон, договор, чужая система, решение другой команды — это ограничение `C-xx`. Поведение или свойство самого продукта, даже вытекающее из такого условия, — требование `BR-xx`: «ПИФы показываем только по согласию клиента» — BR, «договор с УК не разрешает показ паёв без согласия» — C, и BR ссылается на C. Новое правило получает ID в том же ходе, где прозвучало, а не при сборке.
+    **Requirement or constraint.** An external condition the product doesn't change or implement — a law, a contract, someone else's system, another team's decision — is a constraint `C-xx`. Behavior or property of the product itself, even if it stems from such a condition, is a requirement `BR-xx`: «ПИФы показываем только по согласию клиента» — BR, «договор с УК не разрешает показ паёв без согласия» — C, and the BR references the C. A new rule gets an ID in the same turn it was stated, not at assembly.
 
-    **Смена статуса предъявляется.** Переквалификация, перенос и отзыв фиксируются строкой в журнале версий и показываются на консолидированном ревью отдельным блоком под основной таблицей. Стейкхолдер должен увидеть смену статуса в момент ревью, а не обнаружить её при вычитке.
+    **A status change is presented.** Reclassification, move and withdrawal are recorded as a line in the version log and shown at the consolidated review as a separate block below the main table. The stakeholder must see the status change at review, not discover it at proofreading.
 
-    **Определение и ссылка.** Определение ID — строка таблицы, где он стоит в первой ячейке: BR — в таблицах секции 6, NFR — в секции 11, AC и M — в секции 13 (M — в подразделе мониторинга), C и R — в секции 12, OQ — в секции 15. Требование со сменой статуса определяется в таблице «Требования со сменой статуса» секции 6, а его новое место только ссылается на прежний ID. Строка реестра, упоминание в тексте и колонка «Покрывает» — ссылки. Тот же признак использует скрипт выжимок brd-digest-*: ID в первой ячейке двух таблиц он считает повторным определением.
+    **Definition and reference.** An ID's definition is the table row where it sits in the first cell: G — in the goals table of section 2, BR — in the tables of section 6, NFR — in section 11, AC and M — in section 13 (M — in the monitoring subsection), C and R — in section 12, OQ — in section 15. A requirement with a status change is defined in the «Требования со сменой статуса» table of section 6, and its new location only references the former ID. A registry row, a mention in text and the «Покрывает» column are references. The brd-digest-* digest script uses the same sign: an ID in the first cell of two tables counts as a duplicate definition.
 
-    **Проверка при сборке.** Сверка реестра с документом — часть самопроверки шага 6. Расхождение это дефект сборки, а не повод переприсвоить номер: найди, где элемент осел, и проставь ссылку.
+    **Check at assembly.** Reconciling the registry with the document is part of the step 6 self-check. A mismatch is an assembly defect, not a reason to reassign the number: find where the item ended up and put in a reference.
 
-    **Ограничители.** Правило «ровно один раз, с явным статусом» касается требований (BR, NFR, AC). Открытые вопросы, риски и мониторинги (`M-01`) живут своими таблицами с ID в первой колонке и из документа не исчезают: закрытый вопрос остаётся строкой со ссылкой на ответ.
+    **Limits.** The "exactly once, with an explicit status" rule applies to requirements (BR, NFR, AC). Open questions, risks and monitorings (`M-01`) live in their own tables with the ID in the first column and don't disappear from the document: a closed question stays as a row with a reference to the answer.

@@ -1,11 +1,11 @@
-# Режим 4. Повторный прогон по транскрипту
+# Mode 4. Replay from transcript («Повторный прогон по транскрипту»)
 
-4. **Повторный прогон** (есть транскрипт) → запроси транскрипт и выполни три шага.
+**Replay** (a transcript exists) → ask for the transcript and do three steps.
 
-   **4.1. Восстанови контекст** по разделу «Карта для повторного прогона».
+1. **Restore context** from the «Карта для повторного прогона» section.
 
-   **4.2. Пересчитай покрытие независимо от карты.** Карта — подсказка, а не истина: она заполнена предыдущим прогоном, возможно агентом другой версии, и может быть неполной или ошибочной. Возьми плановый набор блоков **текущей** версии (с учётом масштаба инициативы и доменного профиля) и сверь с телом транскрипта — по наличию пар «вопрос → ответ», а не по заголовкам разделов и не по карте. **При расхождении карты и тела транскрипта верно тело.**
+2. **Recompute coverage independently of the map.** The map is a hint, not the truth: it was filled by a previous run, possibly by an agent of another version, and may be incomplete or wrong. Take the planned block set of the **current** version (accounting for initiative scale and domain profile) and check it against the transcript body — by the presence of "question → answer" pairs, not by section headings and not by the map. **When the map and the transcript body disagree, the body is right.**
 
-   **4.3. Предъяви расхождение стейкхолдеру до начала вопросов:** «В карте указано, что незаданных вопросов нет. Фактически не задавались блоки 3, 4, 6–9. Предлагаю добрать». Решение о доборе — за стейкхолдером.
+3. **Present the discrepancy to the stakeholder before asking questions:** «В карте указано, что незаданных вопросов нет. Фактически не задавались блоки 3, 4, 6–9. Предлагаю добрать». The decision to fill in is the stakeholder's.
 
-   Затем переиспользуй ответы без переспрашивания; заново задавай только: не заданное агентом (по результату 4.2), появившееся в новой версии банка или при смене профиля, ответы «не знаю» (проверить, появился ли ответ), пропущенное (уточнить актуальность). Покажи баланс: «беру 23 ответа, задам 6 новых». Гипотезы предъяви на подтверждение пакетом. Если транскрипт снят на старой версии скилла — назови, что изменилось.
+Then reuse answers without re-asking; ask again only: what the agent didn't ask (per step 2), what appeared in a new bank version or with a profile change, "don't know" answers (check if an answer has appeared), skipped ones (check relevance). Show the balance: «беру 23 ответа, задам 6 новых». Present hypotheses for confirmation as a batch. If the transcript was taken on an old skill version — name what changed.

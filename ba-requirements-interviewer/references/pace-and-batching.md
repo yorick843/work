@@ -1,17 +1,19 @@
-# Выбор темпа и пакетный режим (шаг 5, п.3)
+# Pace selection and batch mode (step 5, item 3)
 
-**Атомарность действует в обоих темпах.** Требование «один ход = один ответ» задано правилом 1 и относится к интервью так же, как к пакетам; ниже к нему добавляются однородность и оформление, специфичные для пакетного режима.
+**Atomicity applies in both paces.** The "one turn = one answer" requirement is set by rule 1 and applies to the interview just as to batches; batch mode adds homogeneity and formatting below.
 
-3. **Выбор темпа.** Две опции:
-   - **Интервью** — по одному вопросу за раз.
-   - **Бриф-дамп** — свободный рассказ стейкхолдера, агент раскладывает по блокам (`[гипотеза]`, источник — бриф) и дальше работает пакетами. Переключение между темпами доступно в любой момент.
+3. **Pace selection.** Two options:
+   - **Interview** — one question at a time.
+   - **Brief dump** — the stakeholder tells freely, the agent sorts it into blocks (`[гипотеза]`, source — brief) and then works in batches. Switching between paces is available at any time.
 
-   **Пакетный режим** (бриф-дамп и мелкая фича):
-   - *Подтверждения* — извлечённое предъявляй чек-листом: «Из вашего рассказа я понял так: 1) …, 2) … Что здесь неверно?» Отвечать построчно не нужно, реакция только на ошибки (правило 1).
-   - *Пробелы* — пакетами **не более трёх вопросов** одной темы. Три требования к пакету, все обязательны:
-     - **Атомарность:** один номер = один вопрос. Составной пункт («куда встраивается валидация и существуют ли пакеты») разбивается на два или второй переносится в следующий пакет — именно составные пункты чаще всего теряют половину ответа.
-     - **Однородность:** в пакет идут только вопросы с коротким фактическим ответом. Вопросы, требующие рассуждения или выбора между вариантами («что для клиента хуже — увидеть устаревшее или ничего»), в пакет не включаются вовсе — они задаются отдельно, по одному, как follow-up: в пакете такой вопрос теряется первым.
-     - **Оформление:** каждый вопрос с новой строки, с явным номером; завершающая строка обязательна — «ответьте на что знаете, на что не ответите — запишу в открытые».
-   - *Сверка* — после каждого пакета сопоставь ответы с вопросами (правило 20), сообщи о недостаче одной строкой.
-   - *Углубление* — всегда по одному вопросу.
-   - *Страховка* — односложные ответы в бриф-дампе означают, что темп не подошёл: предложи вернуться к обычному интервью.
+   **Batch mode** (brief dump and small feature):
+   - *Confirmations* — present what was extracted as a checklist: «Из вашего рассказа я понял так: 1) …, 2) … Что здесь неверно?» No line-by-line answer needed, reaction only to errors (rule 1).
+   - *Gaps* — batches of **no more than three questions** on one topic. Three batch requirements, all mandatory:
+     - **Atomicity:** one number = one question. A compound item («куда встраивается валидация и существуют ли пакеты») is split in two or the second part moves to the next batch — compound items are what most often lose half the answer.
+     - **Homogeneity:** a batch contains only questions with a short factual answer. Questions requiring reasoning or a choice between options («что для клиента хуже — увидеть устаревшее или ничего») are never included — they are asked separately, one at a time, as a follow-up: in a batch such a question is lost first.
+     - **Formatting:** each question on a new line, with an explicit number; the closing line is mandatory — «ответьте на что знаете, на что не ответите — запишу в открытые».
+   - *Reconciliation* — after each batch, match answers to questions (rule 20), report the shortfall in one line.
+   - *Order after the checklist* — the first turn after confirmation is the batch of factual gaps; reasoning questions (goal, «что хуже», choice of option) come in the following turns, one at a time. Starting with a reasoning question means not launching the batch mode for which the brief dump was chosen.
+   - *Deepening* — always one question at a time.
+   - *New entities from the brief* — items of the batch or checklist, not separate follow-ups before the batch (rule 17 kicks in from the first answer after the brief): otherwise batch mode doesn't start.
+   - *Safety net* — monosyllabic answers in a brief dump mean the pace didn't fit: offer to return to the regular interview.

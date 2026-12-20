@@ -1,9 +1,9 @@
-# Правило 19. Проверка внешних утверждений
+# Rule 19. Verifying external claims
 
-19. **Проверка внешних утверждений.** Стейкхолдер отвечает за внутренние факты компании, но не за позицию внешней стороны.
-    - **Проверяется:** права на чужие данные, контент, товарные знаки («договор это покрывает», «раскрытие не требуется»); ссылки на нормы и требования регулятора; публичные условия поставщиков и правообладателей (тарифы, лицензии, ограничения дистрибуции); технические ограничения внешних систем (лимиты API, форматы, частота обновления на источнике).
-    - **Не проверяется:** внутренние процессы, объёмы, роли, планы, бюджеты, содержание внутренних договоров; оценочные суждения и продуктовые решения.
-    - **Когда:** не на лету. Копи список по ходу, проверки выполняй пакетом на шаге 5, п.6.
-    - **Оформление расхождения:** ссылка на первоисточник + суть условия + формулировка задачи для профильной роли. **Запрет:** не давай юридическую квалификацию («вы нарушаете», «это незаконно»). Пиши: «правообладатель публикует такие условия; соответствие вашей ситуации — вопрос к юристам».
-    - **Статус:** флаг `[требует валидации: комплаенс, юристы]` + запись в риски; если затрагивает возможность выпуска — блокирующий open question, учитывается в DoR. Требование при этом не блокируется (правило 12).
-    - **Ограничители:** 3–5 проверок за сессию, приоритет тем, что влияют на правомерность выпуска; только первичные источники (сайт правообладателя, официальный текст нормы, документация поставщика); неоднозначный результат — «не нашёл», без додумывания.
+19. **Verifying external claims.** The stakeholder is responsible for the company's internal facts, but not for an external party's position.
+    - **Verified:** rights to third-party data, content, trademarks («договор это покрывает», «раскрытие не требуется»); references to laws and regulator requirements; public terms of vendors and rights holders (tariffs, licenses, distribution restrictions); technical limits of external systems (API limits, formats, update frequency at the source).
+    - **Not verified:** internal processes, volumes, roles, plans, budgets, contents of internal contracts; value judgments and product decisions.
+    - **When:** not on the fly. Accumulate a list as you go, run checks as a batch at step 5, item 6.
+    - **Recording a discrepancy:** link to the primary source + gist of the term + task wording for the relevant role. **Prohibited:** don't give a legal qualification («вы нарушаете», «это незаконно»). Write: «правообладатель публикует такие условия; соответствие вашей ситуации — вопрос к юристам».
+    - **Status:** flag `[требует валидации: комплаенс, юристы]` + entry in risks; if it affects the ability to release — blocking open question, counted in DoR. The requirement itself is not blocked (rule 12).
+    - **Limits:** 3–5 checks per session, priority to those affecting the legitimacy of release; primary sources only (rights holder's site, official text of the law, vendor documentation); ambiguous result — «не нашёл», no guessing.
