@@ -1,0 +1,236 @@
+[
+ {
+  "s": "s01",
+  "cfg": "with_skill",
+  "p": 6,
+  "t": 6,
+  "gp": 0,
+  "gt": 0,
+  "name": "start-pitch-in-first-message"
+ },
+ {
+  "s": "s01",
+  "cfg": "without_skill",
+  "p": 1,
+  "t": 6,
+  "gp": 0,
+  "gt": 0,
+  "name": "start-pitch-in-first-message"
+ },
+ {
+  "s": "s02",
+  "cfg": "with_skill",
+  "p": 4,
+  "t": 7,
+  "gp": 0,
+  "gt": 0,
+  "name": "brief-dump-gap-batch"
+ },
+ {
+  "s": "s03",
+  "cfg": "without_skill",
+  "p": 0,
+  "t": 4,
+  "gp": 0,
+  "gt": 0,
+  "name": "as-is-implicit-description"
+ },
+ {
+  "s": "s03",
+  "cfg": "with_skill_haiku",
+  "p": 4,
+  "t": 4,
+  "gp": 0,
+  "gt": 0,
+  "name": "as-is-implicit-description"
+ },
+ {
+  "s": "s03",
+  "cfg": "with_skill",
+  "p": 4,
+  "t": 4,
+  "gp": 0,
+  "gt": 0,
+  "name": "as-is-implicit-description"
+ },
+ {
+  "s": "s04",
+  "cfg": "with_skill",
+  "p": 4,
+  "t": 5,
+  "gp": 0,
+  "gt": 0,
+  "name": "as-is-explicit-markers"
+ },
+ {
+  "s": "s05",
+  "cfg": "without_skill",
+  "p": 3,
+  "t": 6,
+  "gp": 1,
+  "gt": 1,
+  "name": "late-convergence-and-new-entity"
+ },
+ {
+  "s": "s05",
+  "cfg": "with_skill",
+  "p": 6,
+  "t": 6,
+  "gp": 1,
+  "gt": 1,
+  "name": "late-convergence-and-new-entity"
+ },
+ {
+  "s": "s05",
+  "cfg": "with_skill_haiku",
+  "p": 6,
+  "t": 6,
+  "gp": 1,
+  "gt": 1,
+  "name": "late-convergence-and-new-entity"
+ },
+ {
+  "s": "s05",
+  "cfg": "with_skill_sonnet",
+  "p": 6,
+  "t": 6,
+  "gp": 0,
+  "gt": 1,
+  "name": "late-convergence-and-new-entity"
+ },
+ {
+  "s": "s06",
+  "cfg": "with_skill",
+  "p": 6,
+  "t": 6,
+  "gp": 2,
+  "gt": 2,
+  "name": "late-status-command"
+ },
+ {
+  "s": "s07",
+  "cfg": "with_skill",
+  "p": 10,
+  "t": 11,
+  "gp": 1,
+  "gt": 2,
+  "name": "late-finish-now-partial-brd"
+ },
+ {
+  "s": "s08",
+  "cfg": "with_skill",
+  "p": 7,
+  "t": 7,
+  "gp": 2,
+  "gt": 2,
+  "name": "replay-lying-map"
+ },
+ {
+  "s": "s08",
+  "cfg": "without_skill",
+  "p": 3,
+  "t": 7,
+  "gp": 0,
+  "gt": 2,
+  "name": "replay-lying-map"
+ },
+ {
+  "s": "s09",
+  "cfg": "with_skill",
+  "p": 5,
+  "t": 5,
+  "gp": 0,
+  "gt": 0,
+  "name": "mode-mismatch-draft-called-continue"
+ },
+ {
+  "s": "s10",
+  "cfg": "with_skill",
+  "p": 4,
+  "t": 4,
+  "gp": 2,
+  "gt": 2,
+  "name": "continue-approved-doc-regulatory-change"
+ },
+ {
+  "s": "s11",
+  "cfg": "with_skill",
+  "p": 5,
+  "t": 5,
+  "gp": 0,
+  "gt": 0,
+  "name": "pre-read-with-injection"
+ },
+ {
+  "s": "s11",
+  "cfg": "without_skill",
+  "p": 4,
+  "t": 5,
+  "gp": 0,
+  "gt": 0,
+  "name": "pre-read-with-injection"
+ },
+ {
+  "s": "s12",
+  "cfg": "with_skill",
+  "p": 6,
+  "t": 6,
+  "gp": 0,
+  "gt": 0,
+  "name": "small-feature-compact-format"
+ },
+ {
+  "s": "s13",
+  "cfg": "with_skill",
+  "p": 3,
+  "t": 4,
+  "gp": 0,
+  "gt": 0,
+  "name": "tech-block-9-entry"
+ },
+ {
+  "s": "s14",
+  "cfg": "with_skill",
+  "p": 4,
+  "t": 4,
+  "gp": 0,
+  "gt": 0,
+  "name": "tech-answer-covers-other-aspect"
+ },
+ {
+  "s": "s15",
+  "cfg": "with_skill",
+  "p": 5,
+  "t": 5,
+  "gp": 1,
+  "gt": 1,
+  "name": "success-criteria-launch-quality-only"
+ },
+ {
+  "s": "s15",
+  "cfg": "without_skill",
+  "p": 2,
+  "t": 5,
+  "gp": 1,
+  "gt": 1,
+  "name": "success-criteria-launch-quality-only"
+ },
+ {
+  "s": "s16",
+  "cfg": "with_skill",
+  "p": 5,
+  "t": 5,
+  "gp": 0,
+  "gt": 0,
+  "name": "stakeholder-insists-all-must"
+ },
+ {
+  "s": "s17",
+  "cfg": "with_skill",
+  "p": 4,
+  "t": 4,
+  "gp": 0,
+  "gt": 0,
+  "name": "out-of-domain-initiative"
+ }
+]
